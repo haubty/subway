@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haubt's</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #2b2b2b; /* Fundo cinza escuro para contraste */
+            color: #fff; /* Texto branco */
+        }
+        .main-container {
+            background: linear-gradient(to bottom right, #fde68a, #f97316); /* Amarelo e Laranja */
+            color: #4b5563; /* Cor do texto no container */
+            border-color: #ef4444; /* Vermelho */
+        }
+        .title-font {
+            font-family: 'Anton', sans-serif;
+        }
+        .choice-item {
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            background-color: #fef3c7; /* Amarelo claro */
+            border-color: #fde047; /* Amarelo forte */
+        }
+        .choice-item img {
+            transition: transform 0.2s ease-in-out;
+        }
+        .choice-item:hover img {
+            transform: scale(1.05);
+        }
+        .selected-item {
+            border-color: #dc2626; /* Vermelho forte */
+            background-color: #fca5a5; /* Vermelho claro */
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+        }
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 20px 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-align: center;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center min-h-screen p-4">
+    
+    <!-- Barra de Navegação do Menu -->
+    <nav class="w-full max-w-4xl p-4 bg-orange-500 rounded-b-3xl shadow-lg mb-8 fixed top-0 left-1/2 -translate-x-1/2 z-10">
+        <div class="flex flex-wrap justify-center gap-2 md:gap-4">
+            <a href="#bread-section" class="bg-red-600 text-white font-bold py-2 px-4 rounded-full shadow-md hover:bg-red-700 transition-colors title-font text-lg md:text-xl">Pães</a>
+            <a href="#protein-section" class="bg-red-600 text-white font-bold py-2 px-4 rounded-full shadow-md hover:bg-red-700 transition-colors title-font text-lg md:text-xl">Proteína</a>
+            <a href="#cheese-section" class="bg-red-600 text-white font-bold py-2 px-4 rounded-full shadow-md hover:bg-red-700 transition-colors title-font text-lg md:text-xl">Queijo</a>
+            <a href="#salad-section" class="bg-red-600 text-white font-bold py-2 px-4 rounded-full shadow-md hover:bg-red-700 transition-colors title-font text-lg md:text-xl">Salada</a>
+            <a href="#sauce-section" class="bg-red-600 text-white font-bold py-2 px-4 rounded-full shadow-md hover:bg-red-700 transition-colors title-font text-lg md:text-xl">Molho</a>
+        </div>
+    </nav>
+    <div class="mt-28 md:mt-32"></div> <!-- Espaço para o menu fixo -->
+
+    <main class="w-full max-w-4xl main-container p-6 md:p-10 rounded-3xl shadow-2xl border-4">
+        <header class="text-center mb-10">
+            <div class="flex items-center justify-center space-x-4">
+                <!-- Div para a imagem do mascote Geremias -->
+                <div id="geremias-mascot">
+                    <!-- Insira a URL da imagem do mascote aqui -->
+                    <img src="https://sdmntpreastus.oaiusercontent.com/files/00000000-6240-61f9-80c0-e3d8452486e2/raw?se=2025-08-29T18%3A02%3A30Z&sp=r&sv=2024-08-04&sr=b&scid=a36212ce-c8cf-5e4f-8639-02dda0a00fd8&skoid=b0fd38cc-3d33-418f-920e-4798de4acdd1&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-08-28T21%3A15%3A17Z&ske=2025-08-29T21%3A15%3A17Z&sks=b&skv=2024-08-04&sig=fmrerrX6D3y7RQakkAnWLQ8d52Sc/Vb30x/Gj41OPAI%3D" alt="Mascote Geremias" class="h-24 w-24 rounded-full">
+                </div>
+                <h1 class="text-5xl font-extrabold text-red-700 mb-2 title-font">HAUBT FOOD</h1>
+            </div>
+            <p class="text-2xl text-orange-600 font-semibold">Crie o seu lanche perfeito!</p>
+        </header>
+        
+        <div id="app" class="space-y-12">
+
+            <!-- Opção Vegetariana -->
+            <div class="flex items-center justify-center space-x-4">
+                <label for="vegetarian" class="text-lg font-medium text-gray-700">Sou vegetariano</label>
+                <input type="checkbox" id="vegetarian" class="w-6 h-6 rounded text-red-600 focus:ring-red-500">
+            </div>
+
+            <!-- Seleção de Pão -->
+            <section id="bread-section">
+                <h2 class="text-4xl font-bold mb-6 text-red-700 section-title">1. Escolha o pão:</h2>
+                <div id="bread-options" class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Pão Gergelim">
+                        <img src="https://images.tcdn.com.br/img/img_prod/1021202/hamburguer_com_gergelim_6_und_29_1_425e5755936e7793b0300903dcf0d749.jpg" alt="Imagem de Pão Gergelim" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Pão Gergelim</span>
+                    </div>
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Pão Três Queijos">
+                        <img src="https://cdn0.tudoreceitas.com/pt/posts/0/1/6/pao_de_3_queijos_tipo_subway_10610_600_square.jpg" alt="Imagem de Pão Três Queijos" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Pão Três Queijos</span>
+                    </div>
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Pão Italiano">
+                        <img src="https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/beirario/media/uploads/produtos/foto/mxhoapjc/file.jpg" alt="Imagem de Pão Italiano" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Pão Italiano</span>
+                    </div>
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Pão Integral">
+                        <img src="https://saborecia.com.br/wp-content/uploads/2020/07/pao-integral.jpg" alt="Imagem de Pão Integral" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Pão Integral</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seleção de Proteína -->
+            <section id="protein-section">
+                <h2 class="text-4xl font-bold mb-6 text-red-700 section-title">2. Escolha a proteína:</h2>
+                <div id="protein-options" class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <!-- As opções serão injetadas aqui pelo JavaScript -->
+                </div>
+            </section>
+            
+            <!-- Seleção de Queijo -->
+            <section id="cheese-section">
+                <h2 class="text-4xl font-bold mb-6 text-red-700 section-title">3. Escolha o queijo:</h2>
+                <div id="cheese-options" class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                     <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Queijo Suíço">
+                        <img src="https://placehold.co/150x100/fde047/8d6229?text=Queijo" alt="Imagem de Queijo Suíço" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Queijo Suíço</span>
+                    </div>
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Mussarela">
+                        <img src="https://placehold.co/150x100/fde047/8d6229?text=Queijo" alt="Imagem de Mussarela" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Mussarela</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seleção de Salada -->
+            <section id="salad-section">
+                <h2 class="text-4xl font-bold mb-6 text-red-700 section-title">4. Escolha a salada:</h2>
+                <div id="salad-options" class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Alface">
+                        <img src="https://placehold.co/150x100/a3e635/166534?text=Salada" alt="Imagem de Alface" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Alface</span>
+                    </div>
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Tomate">
+                        <img src="https://placehold.co/150x100/a3e635/166534?text=Salada" alt="Imagem de Tomate" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Tomate</span>
+                    </div>
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Repolho">
+                        <img src="https://placehold.co/150x100/a3e635/166534?text=Salada" alt="Imagem de Repolho" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Repolho</span>
+                    </div>
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Cebola Roxa">
+                        <img src="https://placehold.co/150x100/a3e635/166534?text=Salada" alt="Imagem de Cebola Roxa" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Cebola Roxa</span>
+                    </div>
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Azeitonas">
+                        <img src="https://placehold.co/150x100/a3e635/166534?text=Salada" alt="Imagem de Azeitonas" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Azeitonas</span>
+                    </div>
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Pimentão">
+                        <img src="https://placehold.co/150x100/a3e635/166534?text=Salada" alt="Imagem de Pimentão" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Pimentão</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seleção de Molhos -->
+            <section id="sauce-section">
+                <h2 class="text-4xl font-bold mb-6 text-red-700 section-title">5. Escolha o molho:</h2>
+                <div id="sauce-options" class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Barbecue">
+                        <img src="https://placehold.co/150x100/fde047/8d6229?text=Molho" alt="Imagem de Molho Barbecue" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Barbecue</span>
+                    </div>
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Mostarda e Mel">
+                        <img src="https://placehold.co/150x100/fde047/8d6229?text=Molho" alt="Imagem de Mostarda e Mel" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Mostarda e Mel</span>
+                    </div>
+                    <div class="choice-item flex flex-col items-center p-4 rounded-xl border-4 border-transparent" data-value="Maionese">
+                        <img src="https://placehold.co/150x100/fde047/8d6229?text=Molho" alt="Imagem de Maionese" class="rounded-md mb-2 w-full h-24 object-cover shadow-lg">
+                        <span class="font-semibold text-lg text-gray-800 mt-2">Maionese</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lanche Final -->
+            <div class="mt-8 p-6 bg-red-100 rounded-lg border-l-4 border-red-600">
+                <h2 class="text-xl font-bold text-red-800">Seu lanche é:</h2>
+                <p id="final-sandwich" class="text-gray-700 text-lg mt-2 font-medium">Escolha as opções acima para começar.</p>
+            </div>
+            
+            <!-- Botões de Ação -->
+            <div class="mt-8 flex flex-col md:flex-row justify-center items-center gap-4">
+                <button id="add-to-cart-btn" class="w-full md:w-auto bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all transform hover:scale-105">
+                    Adicionar ao Carrinho
+                </button>
+                <button id="payment-btn" class="w-full md:w-auto bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all transform hover:scale-105">
+                    Forma de Pagamento
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const vegetarianCheckbox = document.getElementById('vegetarian');
+            const proteinOptionsContainer = document.getElementById('protein-options');
+            const finalSandwichText = document.getElementById('final-sandwich');
+            const addToCartBtn = document.getElementById('add-to-cart-btn');
+            const paymentBtn = document.getElementById('payment-btn');
+            
+            let sandwich = {
+                pao: '',
+                proteina: '',
+                queijo: '',
+                salada: '',
+                molho: ''
+            };
+
+            const proteinOptions = {
+                'vegetarian': [
+                    { label: 'Hambúrguer de Soja', value: 'Hambúrguer de Soja', image: 'https://placehold.co/150x100/fca5a5/7f1d1d?text=Proteina' },
+                    { label: 'Hambúrguer de Tofu', value: 'Hambúrguer de Tofu', image: 'https://placehold.co/150x100/fca5a5/7f1d1d?text=Proteina' },
+                    { label: 'Hambúrguer de Batata', value: 'Hambúrguer de Batata', image: 'https://placehold.co/150x100/fca5a5/7f1d1d?text=Proteina' }
+                ],
+                'non-vegetarian': [
+                    { label: 'Frango', value: 'Frango', image: 'https://placehold.co/150x100/fca5a5/7f1d1d?text=Proteina' },
+                    { label: 'Carne', value: 'Carne', image: 'https://placehold.co/150x100/fca5a5/7f1d1d?text=Proteina' },
+                    { label: 'Presunto', value: 'Presunto', image: 'https://placehold.co/150x100/fca5a5/7f1d1d?text=Proteina' },
+                    { label: 'Peito de Peru', value: 'Peito de Peru', image: 'https://placehold.co/150x100/fca5a5/7f1d1d?text=Proteina' },
+                    { label: 'Almôndegas', value: 'Almôndegas', image: 'https://placehold.co/150x100/fca5a5/7f1d1d?text=Proteina' }
+                ]
+            };
+
+            const showMessageBox = (message) => {
+                const existingOverlay = document.querySelector('.overlay');
+                if (existingOverlay) existingOverlay.remove();
+                
+                const overlay = document.createElement('div');
+                overlay.classList.add('overlay');
+
+                const messageBox = document.createElement('div');
+                messageBox.classList.add('message-box');
+                messageBox.innerHTML = `
+                    <p class="text-gray-800 font-bold text-xl mb-4">${message}</p>
+                    <button class="bg-red-500 text-white py-2 px-6 rounded-full hover:bg-red-600 transition-colors">Fechar</button>
+                `;
+
+                document.body.appendChild(overlay);
+                document.body.appendChild(messageBox);
+
+                const closeBtn = messageBox.querySelector('button');
+                closeBtn.addEventListener('click', () => {
+                    overlay.remove();
+                    messageBox.remove();
+                });
+            };
+
+            const renderProteinOptions = (isVegetarian) => {
+                proteinOptionsContainer.innerHTML = '';
+                const options = isVegetarian ? proteinOptions.vegetarian : proteinOptions['non-vegetarian'];
+                options.forEach(option => {
+                    const div = document.createElement('div');
+                    div.classList.add('choice-item', 'flex', 'flex-col', 'items-center', 'p-4', 'rounded-xl', 'border-4', 'border-transparent');
+                    div.dataset.value = option.value;
+                    
+                    const img = document.createElement('img');
+                    img.src = option.image;
+                    img.alt = `Imagem de ${option.label}`;
+                    img.classList.add('rounded-md', 'mb-2', 'w-full', 'h-24', 'object-cover', 'shadow-lg');
+                    
+                    const span = document.createElement('span');
+                    span.classList.add('font-semibold', 'text-lg', 'text-gray-800', 'mt-2');
+                    span.textContent = option.label;
+
+                    div.appendChild(img);
+                    div.appendChild(span);
+                    proteinOptionsContainer.appendChild(div);
+                });
+                addChoiceEventListeners();
+            };
+
+            const updateFinalSandwich = () => {
+                let sandwichParts = [];
+                if (sandwich.pao) sandwichParts.push(sandwich.pao);
+                if (sandwich.proteina) sandwichParts.push(sandwich.proteina);
+                if (sandwich.queijo) sandwichParts.push(sandwich.queijo);
+                if (sandwich.salada) sandwichParts.push(sandwich.salada);
+                if (sandwich.molho) sandwichParts.push(sandwich.molho);
+                
+                finalSandwichText.textContent = sandwichParts.length > 0 ? sandwichParts.join(' + ') : 'Escolha as opções acima para começar.';
+            };
+
+            const handleChoiceClick = (event) => {
+                const choiceItem = event.currentTarget;
+                const parentSection = choiceItem.closest('section');
+                const titleText = parentSection.querySelector('h2').textContent.toLowerCase();
+                
+                let type;
+                if (titleText.includes('pão')) type = 'pao';
+                else if (titleText.includes('proteína')) type = 'proteina';
+                else if (titleText.includes('queijo')) type = 'queijo';
+                else if (titleText.includes('salada')) type = 'salada';
+                else if (titleText.includes('molho')) type = 'molho';
+
+                const value = choiceItem.dataset.value;
+
+                sandwich[type] = value;
+                updateFinalSandwich();
+
+                // Remove 'selected' class from siblings and add to current
+                const siblings = parentSection.querySelectorAll('.choice-item');
+                siblings.forEach(sibling => sibling.classList.remove('selected-item'));
+                choiceItem.classList.add('selected-item');
+            };
+
+            const addChoiceEventListeners = () => {
+                document.querySelectorAll('.choice-item').forEach(item => {
+                    item.addEventListener('click', handleChoiceClick);
+                });
+            };
+
+            vegetarianCheckbox.addEventListener('change', (event) => {
+                renderProteinOptions(event.target.checked);
+                sandwich.proteina = '';
+                updateFinalSandwich();
+            });
+
+            // Adiciona a funcionalidade aos novos botões
+            addToCartBtn.addEventListener('click', () => {
+                if (sandwich.pao && sandwich.proteina && sandwich.queijo && sandwich.salada && sandwich.molho) {
+                    showMessageBox('Seu lanche foi adicionado ao carrinho!');
+                } else {
+                    showMessageBox('Por favor, termine de montar seu lanche antes de adicionar ao carrinho.');
+                }
+            });
+
+            paymentBtn.addEventListener('click', () => {
+                 if (sandwich.pao && sandwich.proteina && sandwich.queijo && sandwich.salada && sandwich.molho) {
+                    showMessageBox('Você será direcionado para a tela de pagamento em breve. Obrigado!');
+                } else {
+                    showMessageBox('Por favor, termine de montar seu lanche antes de ir para o pagamento.');
+                }
+            });
+
+            renderProteinOptions(vegetarianCheckbox.checked);
+        });
+    </script>
+</body>
+</html>
